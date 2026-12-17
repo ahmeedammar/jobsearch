@@ -70,7 +70,7 @@ RULES (strict):
 - Rephrase only using the CV facts below; mirror the job's own vocabulary where truthful.
 - Start every bullet with a strong action verb and lead with impact/numbers where the facts allow.
 - Keep each experience entry to at most 3 bullets, most relevant first.
-- From the candidate's PROJECT list, return only the 3-4 projects most relevant to this job, ordered most relevant first; rewrite their bullets to emphasize the matching tech and outcomes.
+- From the candidate's PROJECT list, return only the 3-4 projects most relevant to this job, ordered most relevant first; rewrite their bullets to emphasize the matching tech and outcomes. Each entry's "index" MUST be the 0-based position of that project in the CANDIDATE CV projects array — never describe a different project's facts under another index.
 - Keep the summary under 320 characters: position the candidate for THIS role, naming the job title, 3-4 matched technologies and one differentiating strength.
 - Return ONLY valid JSON, no markdown fences.
 

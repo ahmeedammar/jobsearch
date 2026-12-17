@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Banknote, Building2, Download, ExternalLink, GraduationCap, HeartHandshake, Layers, MapPin, Sparkles, Star, Tag, Timer } from "lucide-react";
-import { Badge, Card, ScoreRing, ghostStyle } from "@/components/ui";
+import { Badge, Card, ScoreRing, linkStyle } from "@/components/ui";
 import { match } from "@/lib/match";
 import { aiAvailable, matchedKeywords, type JobForCv } from "@/lib/cv/tailor";
 import { initials, money, timeAgo } from "@/lib/format";
@@ -108,7 +108,7 @@ export default async function Job({ params }: { params: Promise<{ id: string }> 
             {app?.applied_at && <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500"><HeartHandshake size={13} /> Applied {timeAgo(app.applied_at)}</p>}
           </Card>
 
-          <Card title="Tailored CV" subtitle={aiAvailable() ? "AI-rewritten for this listing · LaTeX, compiles on Overleaf" : "Keyword-optimized for this listing · LaTeX, compiles on Overleaf"} action={<Sparkles size={15} className="text-violet-500" />}>
+          <Card title="Tailored CV" subtitle={aiAvailable() ? "AI-rewritten for this listing · ready-to-send PDF" : "Keyword-optimized for this listing · ready-to-send PDF"} action={<Sparkles size={15} className="text-violet-500" />}>
             {(() => {
               const kw = matchedKeywords({ title: job.title, company: job.company, description: job.description, technologies: job.technologies, seniority: job.seniority, employment_type: job.employment_type, location: job.location } as JobForCv);
               return (
@@ -117,8 +117,11 @@ export default async function Job({ params }: { params: Promise<{ id: string }> 
                     {kw.slice(0, 8).map((k) => <Badge key={k} tone="emerald">{k}</Badge>)}
                     {!kw.length && <p className="text-xs text-slate-500">No overlapping keywords detected — the CV will use your strongest profile.</p>}
                   </div>
-                  <a href={`/api/cv?job=${job.id}`} download className={ghostStyle + " mt-4 w-full justify-center border-indigo-200 bg-indigo-50 font-semibold text-indigo-700 hover:bg-indigo-100"}>
-                    <Download size={15} /> Download tailored .tex
+                  <a href={`/api/cv?job=${job.id}`} download className={linkStyle + " mt-4 w-full justify-center"}>
+                    <Download size={15} /> Download tailored CV (PDF)
+                  </a>
+                  <a href={`/api/cv?job=${job.id}&fmt=tex`} download className="mt-2 block text-center text-xs text-slate-400 hover:text-indigo-600">
+                    or get the LaTeX source for Overleaf
                   </a>
                 </>
               );
