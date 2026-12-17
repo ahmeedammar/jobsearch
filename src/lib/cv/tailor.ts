@@ -65,10 +65,13 @@ export const aiAvailable = () => !!(process.env.GEMINI_API_KEY || process.env.OP
 const PROMPT = (job: JobForCv, cv: Cv) => `You are a senior resume writer. Tailor the candidate's CV to THIS job to maximize ATS keyword coverage and recruiter relevance.
 
 RULES (strict):
-- Never invent employers, dates, degrees or technologies the candidate does not have.
+- Never invent employers, dates, degrees, projects or technologies the candidate does not have.
+- Never state a years-of-experience figure unless it is clearly supported by the CV timeline; prefer naming skills and impact over counting years.
 - Rephrase only using the CV facts below; mirror the job's own vocabulary where truthful.
-- Keep each experience bullet list to at most 3 bullets, most relevant first.
-- Keep the summary under 320 characters, mentioning the job title and 3-4 matched technologies.
+- Start every bullet with a strong action verb and lead with impact/numbers where the facts allow.
+- Keep each experience entry to at most 3 bullets, most relevant first.
+- From the candidate's PROJECT list, return only the 3-4 projects most relevant to this job, ordered most relevant first; rewrite their bullets to emphasize the matching tech and outcomes.
+- Keep the summary under 320 characters: position the candidate for THIS role, naming the job title, 3-4 matched technologies and one differentiating strength.
 - Return ONLY valid JSON, no markdown fences.
 
 JOB: ${JSON.stringify(job)}

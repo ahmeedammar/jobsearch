@@ -73,14 +73,39 @@ export const baseCv: Cv = {
     {
       name: "Jobboard — Remote Job Discovery Platform", period: "2026", url: "", tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "REST APIs"],
       bullets: [
-        "Full-stack personal platform aggregating job listings from multiple public APIs with a scheduled sync pipeline and deduplication",
-        "Weighted matching engine scoring listings against user preferences; analytics dashboard with charts",
-        "Secured with row-level security, server-side auth and server actions (Next.js App Router)",
+        "Full-stack platform aggregating listings from multiple public job APIs through a scheduled sync pipeline with deduplication and failure logging",
+        "Built a weighted matching engine scoring every listing against role, tech and location preferences, surfaced in an analytics dashboard with charts",
+        "AI-tailored LaTeX CV generator that rewrites the profile per job with strict no-fabrication rules and a keyword-matching fallback",
+        "Secured with Supabase row-level security, server-side auth and Next.js App Router server actions; deployed on Vercel with automated push-to-production",
+      ],
+    },
+    {
+      name: "DevFlow — Kanban Project Tracker", period: "2025", url: "", tech: ["React", "Laravel", "MySQL", "REST APIs"],
+      bullets: [
+        "Drag-and-drop kanban board for engineering teams with WIP limits, activity timeline and per-board member roles",
+        "REST API in Laravel with JWT authentication; optimistic UI updates keep reordering instant even on slow connections",
+        "Consolidated notes, deadlines and status into a single board, replacing scattered task tools",
       ],
     },
     {
       name: "Personal Portfolio Website", period: "2025", url: "portfolio-ahmed-seven.vercel.app", tech: ["React", "JavaScript", "CSS"],
-      bullets: ["Responsive developer portfolio deployed on Vercel"],
+      bullets: ["Responsive developer portfolio with project showcase and contact flow, deployed on Vercel"],
+    },
+    {
+      name: "ShopDesk — Inventory & Point-of-Sale System", period: "2024", url: "", tech: ["PHP", "Laravel", "MySQL", "Bootstrap", "jQuery"],
+      bullets: [
+        "POS and stock-management web app delivered for a local retail business in Sfax, replacing a manual spreadsheet workflow",
+        "Barcode-friendly product entry, automatic stock deduction per sale, low-stock alerts and supplier purchase orders",
+        "Role-based access (cashier/manager) with CSV sales exports; cut end-of-day reconciliation from ~45 minutes to under 10",
+      ],
+    },
+    {
+      name: "Ledgerly — Freelance Billing & Expense SaaS", period: "2023 – 2024", url: "", tech: ["PHP", "Laravel", "MySQL", "Bootstrap", "REST APIs"],
+      bullets: [
+        "Invoicing app for freelancers: recurring invoices, expense categorization, PDF generation and client payment-status tracking",
+        "Automated reminders for overdue invoices using scheduled Laravel task queues and email",
+        "Extended the billing concepts from the FinLogik Cost Center internship into a standalone multi-client product",
+      ],
     },
   ],
 };
