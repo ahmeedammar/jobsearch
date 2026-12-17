@@ -1,9 +1,24 @@
 import PDFDocument from "pdfkit";
+import * as pdfkit from "pdfkit";
+import Helvetica from "pdfkit/standard-fonts/Helvetica";
+import HelveticaBold from "pdfkit/standard-fonts/HelveticaBold";
+import HelveticaOblique from "pdfkit/standard-fonts/HelveticaOblique";
 import type { Cv } from "./base";
 
 const BLUE = "#003366";
 
+// Vercel's file tracing does not keep pdfkit's lazy font requires resolvable;
+// registering the metrics inline makes rendering work in bundled/serverless runtimes.
+const registerStdFonts = (pdfkit as unknown as { registerStdFonts: (...f: Array<Record<string, unknown>>) => void }).registerStdFonts;
+let fontsReady = false;
+function ensureFonts() {
+  if (fontsReady) return;
+  registerStdFonts(Helvetica, HelveticaBold, HelveticaOblique);
+  fontsReady = true;
+}
+
 export function renderPdf(cv: Cv): Promise<Buffer> {
+  ensureFonts();
   const doc = new PDFDocument({ size: "A4", margin: 44, bufferPages: true });
   const chunks: Buffer[] = [];
   doc.on("data", (c) => chunks.push(c));
